@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "pack_version": 4,
+  "defaults": {
+    "reveal_match": "Search_Bttn",
+    "reveal_text": "View / Hide Search Pane"
+  },
+  "bundles": {
+    "full_export": [
+      "export_marc",
+      "export_books",
+      "export_accession",
+      "export_categories",
+      "export_subcategories",
+      "export_members",
+      "export_circulation"
+    ]
+  },
+  "actions": {
+    "export_marc": {
+      "title": "Bibliographic records (MARC21)",
+      "group": "export",
+      "params": [],
+      "retry": true,
+      "steps": [
+        {
+          "do": "click",
+          "selector": [
+            "#LibAdminPane > a:nth-of-type(1) > span:nth-of-type(1)",
+            "#ctl00_LibAdminPane > a:nth-of-type(1) > span:nth-of-type(1)"
+          ],
+          "note": "Library Administrator"
+        },
+        {
+          "do": "click",
+          "selector": "#ui-basic > ul:nth-of-type(1) > li:nth-of-type(10) > a:nth-of-type(1)",
+          "note": "Export Records"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_RadioButton6",
+          "note": "All records"
+        },
+        {
+          "do": "select",
+          "selector": "#ctl00_MainContent_DDL_PageSize",
+          "label": "25000",
+          "note": "25000"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_Search_Bttn",
+          "note": "Search"
+        },
+        {
+          "do": "select",
+          "selector": "#ctl00_MainContent_DDL_Formats",
+          "label": "MARC21 Comminication Format",
+          "note": "MARC21 Comminication Format"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_Export_Bttn",
+          "note": "Export Selected Records",
+          "export": true,
+          "wait": 10
+        }
+      ]
+    },
+    "export_books": {
+      "title": "Book list (Excel)",
+      "group": "export",
+      "params": [],
+      "retry": true,
+      "steps": [
+        {
+          "do": "click",
+          "selector": [
+            "#LibAdminPane > a:nth-of-type(1) > span:nth-of-type(1)",
+            "#ctl00_LibAdminPane > a:nth-of-type(1) > span:nth-of-type(1)"
+          ],
+          "note": "Library Administrator"
+        },
+        {
+          "do": "click",
+          "selector": "#ui-basic > ul:nth-of-type(1) > li:nth-of-type(10) > a:nth-of-type(1)",
+          "note": "Export Records"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_RadioButton6",
+          "note": "All records"
+        },
+        {
+          "do": "select",
+          "selector": "#ctl00_MainContent_DDL_PageSize",
+          "label": "25000",
+          "note": "25000"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_Search_Bttn",
+          "note": "Search"
+        },
+        {
+          "do": "select",
+          "selector": "#ctl00_MainContent_DDL_Formats",
+          "label": "EXCEL",
+          "note": "EXCEL"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_Export_Bttn",
+          "note": "Export Selected Records",
+          "export": true,
+          "wait": 10
+        }
+      ]
+    },
+    "export_accession": {
+      "title": "Accession register",
+      "group": "export",
+      "params": [],
+      "retry": true,
+      "steps": [
+        {
+          "do": "click",
+          "selector": [
+            "#SearchPane > a:nth-of-type(1) > span:nth-of-type(1)",
+            "#ctl00_SearchPane > a:nth-of-type(1) > span:nth-of-type(1)"
+          ],
+          "note": "Search and Reports"
+        },
+        {
+          "do": "click",
+          "selector": "#search > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+          "note": "Accession Register"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_RadioButton6",
+          "note": "All records"
+        },
+        {
+          "do": "select",
+          "selector": "#ctl00_MainContent_DDL_PageSize",
+          "label": "5000",
+          "note": "5000"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_Search_Bttn",
+          "note": "Search"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_CB_Full",
+          "note": "Full details"
+        },
+        {
+          "do": "click",
+          "selector": "#ctl00_MainContent_AccReg_Excel_Bttn",
+          "note": "Accession Register in EXCEL",
+          "export": true,
+          "wait": 10
+        }
+      ]
+    },
+    "export_categories": {
+      "title": "Member categories",
+      "group": "export",
+      "params": [],
+      "retry": true,
+      "steps": [
+        {
+          "do": "click",
+          "selector": [
+            "#CirPane > a:nth-of-type(1)",
+            "#ctl00_CirPane > a:nth-of-type(1)"
+          ],
+          "note": "Circulation"
+        },
+        {
+          "do": "click",
+          "selector": "#icons > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+          "note": "Member Management"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Cat_Search_Bttn",
+          "note": "Search"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_ImageButton3",
+          "note": "Export to Excel",
+          "export": true,
+          "wait": 10
+        }
+      ]
+    },
+    "export_subcategories": {
+      "title": "Member sub-categories",
+      "group": "export",
+      "params": [],
+      "retry": true,
+      "steps": [
+        {
+          "do": "click",
+          "selector": [
+            "#CirPane > a:nth-of-type(1)",
+            "#ctl00_CirPane > a:nth-of-type(1)"
+          ],
+          "note": "Circulation"
+        },
+        {
+          "do": "click",
+          "selector": "#icons > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+          "note": "Member Management"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Menu1 > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1) > img:nth-of-type(1)",
+          "note": "Sub categories tab"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_SubCat_Search_Bttn",
+          "note": "Search"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_ImageButton5",
+          "note": "Export to Excel",
+          "export": true,
+          "wait": 10
+        }
+      ]
+    },
+    "export_members": {
+      "title": "Member data",
+      "group": "export",
+      "params": [],
+      "retry": true,
+      "steps": [
+        {
+          "do": "click",
+          "selector": [
+            "#CirPane > a:nth-of-type(1)",
+            "#ctl00_CirPane > a:nth-of-type(1)"
+          ],
+          "note": "Circulation"
+        },
+        {
+          "do": "click",
+          "selector": "#icons > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+          "note": "Member Management"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Menu1 > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1) > img:nth-of-type(1)",
+          "note": "Members tab"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Search_Bttn",
+          "note": "Search"
+        },
+        {
+          "do": "select",
+          "selector": "#MainContent_DDL_Format7",
+          "label": "Excel Format",
+          "note": "Excel Format"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Mem_Detail_Bttn",
+          "note": "Detailed Report",
+          "export": true,
+          "wait": 10
+        }
+      ]
+    },
+    "export_circulation": {
+      "title": "Circulation transactions",
+      "group": "export",
+      "params": [],
+      "retry": true,
+      "steps": [
+        {
+          "do": "click",
+          "selector": [
+            "#CirPane > a:nth-of-type(1)",
+            "#ctl00_CirPane > a:nth-of-type(1)"
+          ],
+          "note": "Circulation"
+        },
+        {
+          "do": "click",
+          "selector": "#icons > ul:nth-of-type(1) > li:nth-of-type(3) > a:nth-of-type(1)",
+          "note": "Circulation Transactions"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Tra_Search_Bttn",
+          "note": "Search"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_ImageButton3",
+          "note": "Export to Excel",
+          "export": true,
+          "wait": 10
+        }
+      ]
+    },
+    "return_circulation": {
+      "title": "Return",
+      "group": "circulation",
+      "params": [
+        "accession"
+      ],
+      "retry": false,
+      "steps": [
+        {
+          "do": "click",
+          "selector": "#CirPane > a:nth-of-type(1) > span:nth-of-type(1)",
+          "note": "Circulation"
+        },
+        {
+          "do": "click",
+          "selector": "#icons > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+          "note": "Issue Return"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Menu1 > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1) > img:nth-of-type(1)",
+          "note": "#MainContent_Menu1 > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1) > img:nth-of-type(1)"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_txt_Ret_AccessionNo",
+          "note": "Enter Accession No / Item ID"
+        },
+        {
+          "do": "fill",
+          "selector": "#MainContent_txt_Ret_AccessionNo",
+          "value": "{accession}",
+          "note": "{accession}"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Cir_Return_Bttn",
+          "note": "Return"
+        }
+      ],
+      "expect_alert": "success"
+    },
+    "issue_circulation": {
+      "title": "Issue",
+      "group": "circulation",
+      "params": [
+        "member",
+        "accession"
+      ],
+      "retry": false,
+      "steps": [
+        {
+          "do": "click",
+          "selector": "#CirPane > a:nth-of-type(1) > span:nth-of-type(1)",
+          "note": "Circulation"
+        },
+        {
+          "do": "click",
+          "selector": "#icons > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+          "note": "Issue Return"
+        },
+        {
+          "do": "fill",
+          "selector": "#MainContent_txt_Cir_MemNo",
+          "value": "{member}",
+          "note": "{member}"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_txt_Cir_AccessionNo",
+          "note": "Enter Accession No / Item ID"
+        },
+        {
+          "do": "fill",
+          "selector": "#MainContent_txt_Cir_AccessionNo",
+          "value": "{accession}",
+          "note": "{accession}"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Cir_Issue_Bttn",
+          "note": "Issue"
+        }
+      ],
+      "expect_alert": "success"
+    },
+    "renew_circulation": {
+      "title": "Renew",
+      "group": "circulation",
+      "params": [
+        "accession"
+      ],
+      "retry": false,
+      "steps": [
+        {
+          "do": "click",
+          "selector": "#CirPane > a:nth-of-type(1) > span:nth-of-type(1)",
+          "note": "Circulation"
+        },
+        {
+          "do": "click",
+          "selector": "#icons > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+          "note": "Issue Return"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Menu1 > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1) > img:nth-of-type(1)",
+          "note": "#MainContent_Menu1 > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1) > img:nth-of-type(1)"
+        },
+        {
+          "do": "fill",
+          "selector": "#MainContent_txt_Ret_AccessionNo",
+          "value": "{accession}",
+          "note": "{accession}"
+        },
+        {
+          "do": "click",
+          "selector": "#MainContent_Cir_Renew_Bttn",
+          "note": "Renew"
+        }
+      ],
+      "expect_alert": "success"
+    }
+  }
+}
